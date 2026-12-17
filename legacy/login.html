@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Management System - Login</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-page-bg">
+        <div class="login-card-wrapper">
+            
+            <!-- Background Image (Right Side) -->
+            <div class="bg-image-container">
+                <img src="b.png" alt="Bus Background" class="bg-image">
+            </div>
+
+            <!-- Slanted White Form Area (Left Side) -->
+            <div class="form-container">
+                <div class="form-content">
+                    
+                    <!-- Icon -->
+                    <div class="login-icon">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+
+                    <h1 class="login-title">Bus Management System</h1>
+                    <p class="login-subtitle">Safe Travels, Better Connections</p>
+
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label for="loginEmail">Email or Username</label>
+                            <input type="text" id="loginEmail" placeholder="Enter your email or username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="password-wrap">
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                                <button type="button" class="eye-btn" id="togglePassword">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-login">Login</button>
+                    </form>
+
+                    <p class="footer-text">
+                        Don't have an account? <a href="#">Contact Administrator</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Developer Tools (Reset/Seed) -->
+    <div id="devTools" style="position:fixed;bottom:12px;right:12px;z-index:9999;display:flex;gap:8px;flex-direction:column;"></div>
+
+    <script>
+        /* ---------- SHOW / HIDE PASSWORD ---------- */
+        const toggleBtn = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("loginPassword");
+        const eyeIcon = toggleBtn.querySelector('i');
+
+        toggleBtn.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            if (isPassword) {
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        });
+
+        /* ---------- LOGIN ---------- */
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            if (!email || !password) { alert("Please fill in both fields."); return; }
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            if (users.length === 0) { alert("No users found. Please click 'Seed Admin' first."); return; }
+
+            const match = users.find(u =>
+                (u.email.toLowerCase() === email.toLowerCase() || u.name.toLowerCase() === email.toLowerCase())
+                && u.password === password
+            );
+
+            if (!match) { alert("Invalid email or password."); return; }
+            if (match.status !== "Active") { alert("This account is inactive."); return; }
+
+            sessionStorage.setItem("currentUser", match.email);
+            if (document.getElementById("rememberMe").checked) {
+                localStorage.setItem("rememberedEmail", match.email);
+            } else {
+                localStorage.removeItem("rememberedEmail");
+            }
+
+            window.location.href = "index.html";
+        });
+
+        const remembered = localStorage.getItem("rememberedEmail");
+        if (remembered) {
+            document.getElementById("loginEmail").value = remembered;
+            document.getElementById("rememberMe").checked = true;
+        }
+
+        /* ---------- DEV TOOLS ---------- */
+        function resetAll() {
+            if (!confirm("Clear ALL data?")) return;
+            localStorage.clear(); sessionStorage.clear(); location.reload();
+        }
+
+        function seedAdmin() {
+            const ALL_PERMS = [
+                "super_admin", "main_view_dashboard", "main_view_dashboard_stats", "user_view_dashboard", "user_view_dashboard_stats", "bus_view_dashboard", "bus_view_dashboard_stats", "view_dashboard", "view_dashboard_stats", "view_users", "create_users", "edit_users", "delete_users", "edit_status", "edit_password", "view_id", "view_user_status", "view_user_permissions", "reset_password", "view_roles", "create_roles", "edit_roles", "delete_roles", "create_permission", "edit_permission", "delete_permission", "view_departments", "create_departments", "edit_departments", "delete_departments", "view_logs", "filter_logs", "clear_logs", "export_logs", "delete_log", "view_profile", "edit_profile", "edit_status_profile", "edit_role_profile", "delete_profile", "view_trash", "restore_trash", "delete_trash", "empty_trash", "manage_settings", "view_bus", "view_buses", "view_drivers", "view_assignments", "view_routes", "view_schedules", "view_seatmap", "view_reservations", "view_passengers", "view_reports", "manage_bus", "manage_routes", "manage_schedules", "manage_seats", "manage_bookings", "view_bus_reports", "manage_drivers", "manage_assignments", "manage_tickets", "manage_clear_data", "create_bus", "edit_bus", "delete_bus", "create_route", "edit_route", "delete_route", "create_schedule", "edit_schedule", "delete_schedule", "create_booking", "cancel_booking", "delete_booking", "print_ticket", "clear_date_data", "assign_driver", "assign_conductor", "manage_crew", "ticket_clerk", "view_booking_reports", "view_revenue_reports", "export_reports"
+            ];
+            localStorage.setItem("permissions", JSON.stringify([{ name: "super_admin", permissions: ALL_PERMS }]));
+            localStorage.setItem("roles", JSON.stringify([{ name: "super_admin", permissions: ["super_admin"] }]));
+            localStorage.setItem("users", JSON.stringify([{ id: Date.now(), name: "Admin", email: "admin@gmail.com", role: "super_admin", status: "Active", password: "admin123", verified: true }]));
+            alert("✅ Admin seeded!\nEmail: admin@gmail.com\nPassword: admin123");
+            location.reload();
+        }
+
+        const bar = document.getElementById("devTools");
+        bar.innerHTML = `
+            <button onclick="resetAll()" style="background:#ef4444;color:#fff;border:none;padding:10px 14px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;">🔄 Reset All</button>
+            <button onclick="seedAdmin()" style="background:#22c55e;color:#fff;border:none;padding:10px 14px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;">🌱 Seed Admin</button>
+        `;
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+/* =========================================
+   COMPLETE LIGHT MODE STYLESHEET
+   ========================================= */
+
+body.light-mode {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-hover: #f8fafc;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --primary-blue: #3b82f6;
+    --primary-blue-hover: #2563eb;
+    --btn-dark: #ffffff;
+
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+/* Global Inline Overrides */
+body.light-mode [style*="background: #111"],
+body.light-mode [style*="background:#111"],
+body.light-mode [style*="background: #0b0b0b"],
+body.light-mode [style*="background:#0b0b0b"],
+body.light-mode [style*="background: #080808"],
+body.light-mode [style*="background: #000"],
+body.light-mode [style*="background: #222"] {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+}
+
+body.light-mode [style*="color: #fff"],
+body.light-mode [style*="color:#fff"],
+body.light-mode [style*="color: #ddd"],
+body.light-mode [style*="color:#ddd"] {
+    color: var(--text-main) !important;
+}
+
+body.light-mode [style*="color: #777"],
+body.light-mode [style*="color:#777"],
+body.light-mode [style*="color: #666"],
+body.light-mode [style*="color:#666"] {
+    color: var(--text-muted) !important;
+}
+
+/* Activity Item Text Fix (Forces "Admin" to be dark) */
+body.light-mode .activity-item,
+body.light-mode .activity-item *,
+body.light-mode .activity-text,
+body.light-mode .activity-text strong {
+    color: #1e293b !important;
+}
+
+/* Main Layout & Containers */
+body.light-mode .dashboard, 
+body.light-mode .main-content, 
+body.light-mode .view { 
+    background: var(--bg-main) !important; 
+}
+
+body.light-mode .sidebar {
+    background: var(--bg-card) !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+
+body.light-mode .logo-box { 
+    background: var(--primary-blue) !important; 
+    color: #ffffff !important; 
+}
+
+body.light-mode .nav-item { color: var(--text-muted) !important; }
+body.light-mode .nav-item:hover { background: var(--bg-hover) !important; color: var(--text-main) !important; }
+body.light-mode .nav-item.active, 
+body.light-mode .nav-sub.active {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: var(--primary-blue) !important;
+    border-left-color: var(--primary-blue) !important;
+}
+body.light-mode .nav-group.open > .nav-parent { background: var(--bg-hover) !important; color: var(--text-main) !important; }
+body.light-mode .nav-sub:hover { background: var(--bg-hover) !important; color: var(--text-main) !important; }
+body.light-mode .sidebar-user { border-top: 1px solid var(--border-color) !important; }
+body.light-mode .logout-btn { background: rgba(239, 68, 68, 0.1) !important; color: #ef4444 !important; border: 1px solid rgba(239, 68, 68, 0.2) !important; }
+
+/* Cards & Stats */
+body.light-mode .stat-card, 
+body.light-mode .users-card, 
+body.light-mode .activity-card, 
+body.light-mode .no-access {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    border-radius: 12px !important;
+}
+
+body.light-mode .stat-card h2, 
+body.light-mode .users-title h2, 
+body.light-mode .header h1 { color: var(--text-main) !important; }
+
+body.light-mode .stat-card p, 
+body.light-mode .users-title p, 
+body.light-mode .header p { color: var(--text-muted) !important; }
+
+body.light-mode .stat-icon { background: var(--bg-hover) !important; border-radius: 8px; }
+body.light-mode .stat-icon.users-icon { color: var(--primary-blue) !important; }
+body.light-mode .stat-icon.active-icon { color: #22c55e !important; }
+body.light-mode .stat-icon.inactive-icon { color: #ef4444 !important; }
+body.light-mode .stat-icon.roles-icon { color: #a855f7 !important; }
+body.light-mode .stat-icon.dept-icon { color: #10b981 !important; }
+body.light-mode .stat-icon.super-icon { color: #a855f7 !important; }
+body.light-mode .stat-icon.verified-icon { color: #06b6d4 !important; }
+body.light-mode .stat-icon.protected-icon { color: #3b82f6 !important; }
+
+/* Buttons */
+body.light-mode .add-user-btn, 
+body.light-mode .save-btn, 
+body.light-mode .logs-pagination button.active {
+    background: var(--primary-blue) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--primary-blue) !important;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2) !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+}
+body.light-mode .add-user-btn:hover, 
+body.light-mode .save-btn:hover { background: var(--primary-blue-hover) !important; }
+
+body.light-mode .add-management-btn, 
+body.light-mode .cancel-btn, 
+body.light-mode .pagination button, 
+body.light-mode .logs-pagination button:not(.active) {
+    background: var(--bg-card) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 6px !important;
+}
+body.light-mode .add-management-btn:hover, 
+body.light-mode .cancel-btn:hover, 
+body.light-mode .pagination button:hover:not(:disabled) {
+    background: var(--bg-hover) !important;
+    color: var(--text-main) !important;
+}
+
+body.light-mode .actions button, 
+body.light-mode .view-btn, 
+body.light-mode .edit-btn {
+    background: var(--bg-card) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border-color) !important;
+}
+body.light-mode .actions button:hover, 
+body.light-mode .view-btn:hover, 
+body.light-mode .edit-btn:hover { 
+    background: var(--bg-hover) !important; 
+    color: var(--text-main) !important; 
+}
+body.light-mode .delete-btn { 
+    background: #fef2f2 !important; 
+    color: #ef4444 !important; 
+    border: 1px solid #fecaca !important; 
+}
+body.light-mode .delete-btn:hover { background: #fee2e2 !important; }
+
+/* Tables */
+body.light-mode table { border-bottom: none !important; }
+body.light-mode thead, 
+body.light-mode th { 
+    background: var(--bg-hover) !important; 
+    color: var(--text-muted) !important; 
+    border-bottom: 1px solid var(--border-color) !important; 
+    font-weight: 600 !important;
+}
+body.light-mode td { border-bottom: 1px solid var(--border-color) !important; color: var(--text-main) !important; }
+body.light-mode tbody tr:hover { background: var(--bg-hover) !important; }
+body.light-mode tbody tr:last-child { border-bottom: none !important; }
+body.light-mode .current-user-row { background: rgba(59, 130, 246, 0.05) !important; }
+
+/* Badges */
+body.light-mode .role-badge, 
+body.light-mode .dept-badge, 
+body.light-mode .dept-count { 
+    background: var(--bg-hover) !important; 
+    border: 1px solid var(--border-color) !important; 
+    color: var(--text-muted) !important; 
+}
+body.light-mode .status-badge.status-active { background: rgba(34, 197, 94, 0.1) !important; color: #22c55e !important; }
+body.light-mode .status-badge.status-inactive { background: rgba(239, 68, 68, 0.1) !important; color: #ef4444 !important; }
+
+/* Inputs & Modals */
+body.light-mode .search-box, 
+body.light-mode .logs-search, 
+body.light-mode .form-group input, 
+body.light-mode .form-group select, 
+body.light-mode .logs-select, 
+body.light-mode .role-filter select, 
+body.light-mode .bus-filters select, 
+body.light-mode .bus-filters input[type="date"], 
+body.light-mode .permission-box, 
+body.light-mode .crew-list-box {
+    background: var(--bg-main) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+body.light-mode .search-box input, 
+body.light-mode .logs-search input { color: var(--text-main) !important; }
+body.light-mode .search-box span, 
+body.light-mode .logs-search span { color: var(--text-muted) !important; }
+body.light-mode .form-group label { color: var(--text-muted) !important; }
+
+body.light-mode .modal-content,
+body.light-mode .permission-box,
+body.light-mode .profile-rows,
+body.light-mode .profile-permissions,
+body.light-mode #rolePermissions,
+body.light-mode #permissionCheckboxContainer {
+    background: var(--bg-card) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.light-mode .permission-box label,
+body.light-mode .clean-perm-row,
+body.light-mode .clean-perm-text,
+body.light-mode .perm-group-item,
+body.light-mode .profile-row-value,
+body.light-mode .profile-permissions-title {
+    color: var(--text-main) !important;
+}
+
+body.light-mode .profile-row-label,
+body.light-mode .profile-row-icon,
+body.light-mode .perm-chip {
+    color: var(--text-muted) !important;
+}
+
+body.light-mode .perm-chip {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.light-mode .permission-box label:hover,
+body.light-mode .clean-perm-row:hover,
+body.light-mode .perm-group-item:hover {
+    background: var(--bg-hover) !important;
+    color: var(--text-main) !important;
+}
+
+body.light-mode .clean-perm-row,
+body.light-mode .profile-row,
+body.light-mode .logs-footer,
+body.light-mode .profile-header,
+body.light-mode .perm-group-header {
+    border-color: var(--border-color) !important;
+}
+
+body.light-mode .perm-group-header {
+    background: var(--bg-hover) !important;
+    color: var(--text-main) !important;
+}
+
+body.light-mode .modal-header h2 { color: var(--text-main) !important; }
+
+body.light-mode .table-wrapper::-webkit-scrollbar-track,
+body.light-mode .permission-box::-webkit-scrollbar-track,
+body.light-mode .modal-content::-webkit-scrollbar-track {
+    background: var(--bg-hover) !important;
+}
+
+body.light-mode .table-wrapper::-webkit-scrollbar-thumb,
+body.light-mode .permission-box::-webkit-scrollbar-thumb,
+body.light-mode .modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1 !important;
+}
+
+body.light-mode .table-wrapper::-webkit-scrollbar-thumb:hover,
+body.light-mode .permission-box::-webkit-scrollbar-thumb:hover,
+body.light-mode .modal-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8 !important;
+}
+
+/* Seat Map */
+body.light-mode .seat-bus-layout { background: var(--bg-main) !important; border-color: var(--border-color) !important; }
+body.light-mode .seat-unbooked { background: rgba(34, 197, 94, 0.1) !important; border: 1px solid #166534 !important; color: #22c55e !important; }
+body.light-mode .seat-booked { background: rgba(239, 68, 68, 0.1) !important; border: 1px solid #991b1b !important; color: #ef4444 !important; }
+body.light-mode .activity-item { background: var(--bg-main) !important; border: 1px solid var(--border-color) !important; border-left: 3px solid var(--primary-blue) !important; }
+/* Fix the large black box in the Seat Map */
+body.light-mode .seat-trip-card {
+    background: var(--bg-card) !important; /* Makes the box white */
+    border: 1px solid var(--border-color) !important; /* Light gray border */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .seat-trip-header strong {
+    color: var(--text-main) !important; /* Makes the title dark */
+}
+
+body.light-mode .seat-trip-meta {
+    color: var(--text-muted) !important; /* Makes the date/time text gray */
+}
+
+body.light-mode .seat-bus-layout {
+    background: var(--bg-main) !important; /* Makes the inner bus area a soft gray/blue */
+    border: 1px solid var(--border-color) !important;
+}
+
+body.light-mode .seat-bus-label-btn.driver,
+body.light-mode .seat-bus-label-btn.conductor {
+    background: #e0f2fe !important; /* Soft blue background */
+    color: #0369a1 !important; /* Dark blue text */
+}
+
+body.light-mode .seat-unbooked {
+    background: #f0fdf4 !important; 
+    border: 1px solid #86efac !important; 
+    color: #166534 !important; 
+}
+
+body.light-mode .seat-unbooked:hover { 
+    background: #dcfce7 !important; 
+    border-color: #4ade80 !important; 
+}
+
+body.light-mode .seat-booked { 
+    background: #fef2f2 !important; 
+    border: 1px solid #fca5a5 !important; 
+    color: #991b1b !important; 
+}
+/* Force the seat map legend squares to show colors in Light Mode */
+body.light-mode .seat-legend-swatch {
+    border: 1px solid #cbd5e1 !important;
+}
+
+/* First square (Available - Green) */
+body.light-mode .seat-legend-item:nth-child(1) .seat-legend-swatch {
+    background-color: #dcfce7 !important; 
+    border-color: #86efac !important;
+}
+
+/* Second square (Booked - Red) */
+body.light-mode .seat-legend-item:nth-child(2) .seat-legend-swatch {
+    background-color: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+}

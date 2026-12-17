@@ -1,0 +1,269 @@
+/* =========================================
+   EXACT LOGIN DESIGN (Desktop & Mobile)
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    /* A nice soft background for the computer screen */
+    background-color: #e2e8f0; 
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Outer Container Card */
+.login-page-bg {
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Deep modern shadow for desktop */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card Wrapper */
+.login-card-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Background Image (Right side) */
+.bg-image-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 65%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Slanted White Form (Left side) */
+.form-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    background: #ffffff;
+    z-index: 2;
+    /* This creates the diagonal slant */
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 60px;
+    box-shadow: 10px 0 20px rgba(0,0,0,0.05);
+}
+
+/* Form Content Inside */
+.form-content {
+    width: 100%;
+    max-width: 340px;
+}
+
+/* Login Icon */
+.login-icon {
+    color: #2563eb;
+    font-size: 42px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 24px;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.login-subtitle {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form Inputs */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: #1e293b;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 42px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 14px;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+.form-group input:focus {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Password Eye Icon */
+.password-wrap {
+    position: relative;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Options Row */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #3b82f6;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.forgot {
+    font-size: 12px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Login Button */
+.btn-login {
+    width: 100%;
+    height: 44px;
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-login:hover {
+    background: #2563eb;
+}
+
+/* Footer */
+.footer-text {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 24px;
+}
+
+.footer-text a {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE (Stacks vertically)
+   ========================================= */
+/* =========================================
+   MOBILE RESPONSIVE (Stacks vertically)
+   ========================================= */
+@media (max-width: 768px) {
+    body {
+        padding: 15px; /* Adds a nice edge space */
+        align-items: flex-start; /* Prevents it from floating in the dead center */
+        padding-top: 40px;
+    }
+
+    .login-page-bg {
+        height: auto;
+        max-width: 100%;
+        border-radius: 16px;
+    }
+    
+    .login-card-wrapper {
+        flex-direction: column;
+    }
+
+    /* Form takes full width on mobile */
+    .form-container {
+        position: relative;
+        width: 100%;
+        clip-path: none;
+        box-shadow: none;
+        padding: 35px 25px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Image goes below the form */
+    .bg-image-container {
+        position: relative;
+        width: 100%;
+        height: 220px; /* Adjust height of the image on mobile */
+    }
+    
+    .form-content {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}

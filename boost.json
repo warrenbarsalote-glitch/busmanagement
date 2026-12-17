@@ -1,0 +1,17 @@
+{
+    "agents": [
+        "antigravity"
+    ],
+    "cloud": true,
+    "skills": [
+        "infer-conventions",
+        "fortify-development",
+        "laravel-best-practices",
+        "testing-best-practices",
+        "wayfinder-development",
+        "pest-testing",
+        "inertia-react-development",
+        "tailwindcss-development",
+        "deploying-laravel-cloud"
+    ]
+}
